@@ -9,7 +9,7 @@ The current structure of the `trails-viz-data` is:
    -viz_model_www.csv
    -viz_model_mmmir.csv
    -viz_model_wwwir.csv
-   -allsites_homes_by_site.csv
+   -homes_by_site_census.csv
   |-...
 |-census-tract/
  -<state-code>.geojson
