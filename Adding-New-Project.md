@@ -1,0 +1,55 @@
+The current structure of the `trails-viz-data` is:
+```
+|-projects/
+  |-<project-code>/
+   -allsites.geojson
+   -allsites_access_points.geojson
+   -allsites_lines.geojson
+   -viz_model_mmm.csv
+   -viz_model_www.csv
+   -viz_model_mmmir.csv
+   -viz_model_wwwir.csv
+   -allsites_homes_by_site.csv
+  |-...
+|-census-tract/
+ -<state-code>.geojson
+ -...
+|-readme
+  -<project-code>.md
+  -...
+  -<project-code>_visits.md
+  -...
+|-SVI
+  -<state-code>.csv
+  -...
+```
+
+### Adding New Data
+
+If the structure of data from new projects is same as existing projects, adding them should be like breeze. Here's some things that should be ensured while adding data:
+
+* A new folder is created in `projects` folder with the name same as the project code
+* A readme file the project `<project-code>.md` is added to the `readme` folder
+* All the files mentioned above are not required. For example if access points and lines geojson are missing, they are simply not shown on the map
+* Similarity if any of the CSV is missing, the data is simply not shown on the front end
+* If the data is from a new state, add `<state-code>.geojson` in `census-tract` and `<state-code>.csv` in `SVI`
+
+*Since the two MBS projects have common sites, to avoid duplication there is just one folder for both. This however is not a problem as all data is read and joined as a single data frame. Sites are filtered based on the project code inside of the files.*
+
+The following files must contain these columns for the program to work:
+* **allsites.geojson**: `properties` field must have `siteid`, `Trail_name` and `Prjct_code`. There can be more properties but they are ignored.
+* **allsites_access_points.geojson**: `properties` filed must have `siteid`
+* **allsites_lines.geojson**: `properties` filed must have `siteid`
+
+*`siteid` must be unique across all projects and can't be `null` in any of the files. `null` `siteid` would cause an error in the program.*
+
+### Updating Code
+The API code maintains a list of all project names with it's code to display on the front end. To add a new project, simply add the key value pair to the dictionary. The dictionary is in the `app_config.py` file in the `config` package. The current state of the dictionary is:
+```python
+PROJECT_NAMES = {
+    'Western Washington': 'MBS_PIL',
+    'Middle Fork': 'MBS_SARL',
+    'Northern New Mexico': 'DOI',
+    'King County Parks': 'KingCo'
+}
+```
