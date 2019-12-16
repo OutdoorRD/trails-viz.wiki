@@ -24,6 +24,8 @@ The current structure of the `trails-viz-data` is:
   -...
 ```
 
+*Files with names other than what is listed above is currently not read by the program*
+
 ### Adding New Data
 
 If the structure of data from new projects is same as existing projects, adding them should be like breeze. Here's some things that should be ensured while adding data:
