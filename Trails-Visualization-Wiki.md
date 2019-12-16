@@ -1,5 +1,3 @@
-# Trails Visualization
-
 This wiki is a reference documentation for developing, maintaining and deploying trails-viz.
 
 1. [Development](https://github.com/OutdoorRD/trails-viz/wiki/Development)
