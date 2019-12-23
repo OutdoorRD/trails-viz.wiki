@@ -2,7 +2,7 @@
 
 *Why does the [`prepare_data.py`](https://github.com/OutdoorRD/trails-viz/blob/multi-level-home-locations/trails-viz-api/trailsvizapi/repository/prepare_data.py) module stores everything to a dictionary?*  
 
-If enabled lazy loading of the data into app which is necessary during build. If the data path is not available during build or install, the process will fail.
+It enables lazy loading of the data into app which is necessary during build. If the data path is not available during build or install, the process will fail.
 
 *Why is there an activated check in [`HomeLocationsMap.vue`](https://github.com/OutdoorRD/trails-viz/blob/multi-level-home-locations/trails-viz-app/src/components/HomeLocationsMap.vue#L227) and what is the point of `activateHomeLocationsMap` funciton?*  
 
