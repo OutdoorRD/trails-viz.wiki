@@ -69,7 +69,8 @@ CENSUS_TRACT_STATES = {
 ```
 
 `DATA_COLUMNS`: The data sources that we want to include in the bar graph and time series
-```
+
+```python
 DATA_COLUMNS = {
     'MBS_PIL': ['estimate', 'flickr', 'twitter', 'instag', 'wta', 'onsite'],
     'MBS_SARL': ['estimate', 'flickr', 'twitter', 'instag', 'wta', 'onsite'],
