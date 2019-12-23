@@ -55,3 +55,27 @@ PROJECT_NAMES = {
     'King County Parks': 'KingCo'
 }
 ```
+The config file also contains some project level constants which needs to be added for new project.
+`CENSUS_TRACT_STATES`: We are only interested in the census tract level demographic data for specific states for a particular project.
+
+```python
+CENSUS_TRACT_STATES = {
+    'MBS_PIL': ['53'],
+    'MBS_SARL': ['53'],
+    'MBS_PIL, MBS_SARL': ['53'],
+    'DOI': ['35'],
+    'KingCo': ['53']
+}
+```
+
+`DATA_COLUMNS`: The data sources that we want to include in the bar graph and time series
+```
+DATA_COLUMNS = {
+    'MBS_PIL': ['estimate', 'flickr', 'twitter', 'instag', 'wta', 'onsite'],
+    'MBS_SARL': ['estimate', 'flickr', 'twitter', 'instag', 'wta', 'onsite'],
+    'MBS_PIL, MBS_SARL': ['estimate', 'flickr', 'twitter', 'instag', 'wta', 'onsite'],
+    'DOI': ['estimate', 'flickr', 'twitter', 'instag'],
+    'KingCo': ['estimate', 'flickr', 'twitter']
+}
+```
+
