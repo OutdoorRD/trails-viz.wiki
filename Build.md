@@ -1,4 +1,4 @@
-Front end and back end has must be built separately. Run the following commands form the root of the project - `trails-viz`
+Front end and back end must be built separately. Run the following commands form the root of the project - `trails-viz`
 
 ## App Build (Front End)
 ```shell script
