@@ -39,14 +39,14 @@ If the structure of data from new projects is same as existing projects, adding 
 *Since the two MBS projects have common sites, to avoid duplication there is just one folder for both. This however is not a problem as all data is read and joined as a single data frame. Sites are filtered based on the project code inside of the files.*
 
 The following files must contain these columns for the program to work:
-* **allsites.geojson**: `properties` field must have `siteid`, `Trail_name` and `Prjct_code`. There can be more properties but they are ignored.
+* **allsites.geojson**: `properties` field must have `siteid`, `Trail_name` and `Prjct_code`. There can be more properties but they are ignored. Ensure that the `Prjct_code` code entry in this file matches the value portion of the key value pair in the `PROJECT_NAMES` dictionary detailed below. 
 * **allsites_access_points.geojson**: `properties` filed must have `siteid`
 * **allsites_lines.geojson**: `properties` filed must have `siteid`
 
-*`siteid` must be unique across all projects and can't be `null` in any of the files. `null` `siteid` would cause an error in the program.*
+*`siteid` must be unique across all projects and can't be `null` i n any of the files. `null` `siteid` would cause an error in the program.*
 
 ### Updating Code
-The API code maintains a list of all project names with it's code to display on the front end. To add a new project, simply add the key value pair to the dictionary. The dictionary is in the `app_config.py` file in the `config` package. The current state of the dictionary is:
+The API code maintains a list of all project names with it's code to display on the front end. To add a new project, simply add the key value pair to the dictionary. The value entered here must match the `Prjct_code` used in the `allsites.geojson` file. The dictionary is in the `app_config.py` file in the `config` package. The current state of the dictionary is:
 ```python
 PROJECT_NAMES = {
     'Western Washington': 'MBS_PIL',
