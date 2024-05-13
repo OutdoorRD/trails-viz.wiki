@@ -24,7 +24,7 @@ $ cd trails-viz-api
 $ pip install -r requirements.txt
 $ export FLASK_APP=trailsvizapi
 $ export FLASK_ENV=development
-$ export DATA_FILES_ROOT=<path/to/csv_and_shp>
+$ export DATA_FILES_ROOT=<path/to/csv_and_shp>/
 $ flask run
 ```
 This will start a localhost server on port `5000`
