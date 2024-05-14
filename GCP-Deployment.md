@@ -17,6 +17,6 @@ There are several ways to run the docker image on GCP. We currently deploy it on
 docker images 
 docker rmi <hash>
 ```
-Don’t remove the image that is tagged as “latest”.  If you’re curious why we do this step: the VM isn’t configured with enough memory to hold more than a couple images.  So, if we don’t delete old images, it won’t be import the newest one, and the dashboard won’t update properly.
-*Stop and start the VM.  You can use the [GCP GUI console](https://console.cloud.google.com/compute/instances?project=recsetgo) for this task.
+Don’t remove the image that is tagged as “latest”.  If you’re curious why we do this step: the VM isn’t configured with enough memory to hold more than a couple images.  So, if we don’t delete old images, it won’t be import the newest one, and the dashboard won’t update properly.  
+* Stop and start the VM.  You can use the [GCP GUI console](https://console.cloud.google.com/compute/instances?project=recsetgo) for this task.
 * Test by browsing https://trailtrends.outdoorrd.org/.  Note that it takes a few minutes for the VM and then docker image to spin up.  Then, the first time you view a project on the webpage, the app loads all data into memory on the VM, which also takes a minute or so.  After that, everything should be snappy.
