@@ -40,10 +40,17 @@ If the structure of data from new projects is same as existing projects, adding 
 
 The following files must contain these columns for the program to work:
 * **allsites.geojson**: `properties` field must have `siteid`, `Trail_name` and `Prjct_code`. There can be more properties but they are ignored. Ensure that the `Prjct_code` code entry in this file matches the value portion of the key value pair in the `PROJECT_NAMES` dictionary detailed below. 
-* **allsites_access_points.geojson**: `properties` filed must have `siteid`
-* **allsites_lines.geojson**: `properties` filed must have `siteid`
-
-*`siteid` must be unique across all projects and can't be `null` i n any of the files. `null` `siteid` would cause an error in the program.*
+* **allsites_access_points.geojson**: `properties` field must have `siteid`
+* **allsites_lines.geojson**: `properties` field must have `siteid`
+* **viz_model_mmm.csv**: Must have `['trail', 'month', 'year']`
+* **viz_model_www.csv**: Must have `['trail', 'week', 'month', 'year']`
+* **both viz_model_.csv files:**
+    - if including visitation estimate: `jjmm` 
+    - if including log visitation estimate: `jjmmlg`
+* **viz_model_mmmir.csv**: Must have `['trail', 'month', 'year']`
+* **viz_model_wwwir.csv**: Must have `['trail', 'week', 'month', 'year']`
+* **both viz_model_xxxir.csv files:** Must have `['resp.ss', 'resplg', 'resp.ll']`.   
+* `siteid` must be unique across all projects and can't be `null` in any of the files. `null` `siteid` would cause an error in the program.
 
 ### Updating Code
 The API code maintains a list of all project names with it's code to display on the front end. To add a new project, simply add the key value pair to the dictionary. The value entered here must match the `Prjct_code` used in the `allsites.geojson` file. The dictionary is in the `app_config.py` file in the `config` package. The current state of the dictionary is:
