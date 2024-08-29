@@ -11,7 +11,7 @@ There are several ways to run the docker image on GCP. We currently deploy it on
 
 ### Deployment Steps to socialtrails GCP Instance
 * Confirm the [Travis CI build succeeded](https://app.travis-ci.com/github/OutdoorRD/trails-viz) after the PR was merged into [trails-viz](https://github.com/OutdoorRD/trails-viz). The VM will import the latest container from Travis every time it boots.
-* SSH to the [socialtrails](https://console.cloud.google.com/compute/instancesDetail/zones/us-west1-b/instances/socialtrails?project=recsetgo) VM (35.212.243.51) and update the data in /home/woodsp/app/trails-viz-data. Be sure to checkout master and git pull the latest changes. 
+* SSH to the [socialtrails](https://console.cloud.google.com/compute/instancesDetail/zones/us-west1-b/instances/socialtrails?project=recsetgo) VM (35.212.243.51) and update the data in `/home/woodsp/app/trails-viz-data`. Be sure to checkout master and git pull the latest changes. 
 * Also via SSH, remove any old docker images that are leftover from previous deployments, with 
 ```
 docker images 
