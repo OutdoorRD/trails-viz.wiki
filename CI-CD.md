@@ -1,0 +1,1 @@
+CI/CD is setup using [GitHub Actions](https://github.com/OutdoorRD/trails-viz/actions).
