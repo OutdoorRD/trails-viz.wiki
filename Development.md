@@ -13,7 +13,37 @@ While opening the project in IDE, it's recommended to open the front end and bac
 the IDE would be able to recognize the former as a JavaScript project and the later as a Python project.
 
 ## Environment Setup
-### Backend Setup
+
+### Backend Setup (Recommended: Conda)
+**Environment Setup:**
+
+Navigate to the root of `trails-viz-api`, create and activate the Conda environment, set the required environment variables, and deactivate the environment to apply changes.
+
+Required environment variables:
+1.  `DATA_FILES_ROOT` should be set to the local path where you cloned [trails-viz-data](https://github.com/OutdoorRD/trails-viz-data).
+2.  `GOOGLE_APPLICATION_CREDENTIALS` should be set to the `file path` of `gcp_bucket_credentials.json`.
+
+```shell script
+$ cd trails-viz-api
+$ conda env create -f trails_viz_api_environment.yml
+$ conda activate trails_viz_api
+$ conda env config vars set DATA_FILES_ROOT="/path/to/trails-viz-data/"
+$ conda env config vars set GOOGLE_APPLICATION_CREDENTIALS="/path/to/gcp_bucket_credentials.json"
+$ conda deactivate
+```
+
+**Starting the Development Server:**
+
+From `trails-viz-api`, activate the Conda environment, and run the Flask development server.
+
+```shell script
+$ conda activate trails_viz_api
+$ flask run
+```
+
+This will start a localhost server on port `5000`
+
+### Backend Setup (Alternative)
 Install the dependencies globally or inside a [virtual environment](https://docs.python-guide.org/dev/virtualenvs/) 
 (recommended). Navigate to the root of `trails-viz-api`, setup flask environment variables and start the 
 development server. 
@@ -34,10 +64,30 @@ $ flask run
 This will start a localhost server on port `5000`
 
 ### Frontend Setup
-Navigate to root of `trails-viz-app`, install dependencies and start development server:
+
+**1. Verify Node.js Installation:**
+
+Check if `Node.js` is installed:
+```shell script
+$ node -v
+```
+If node is not installed, install [Node.js](https://nodejs.org/en).
+
+**Install Frontend Dependencies:**
+
+**2. Install Dependencies**
+
+Navigate to root of `trails-viz-app` and install dependencies.
 ```shell script
 $ cd trails-viz-app
 $ npm install
+```
+
+**3. Start the Frontend Server:**
+
+From `trails-viz-app`, start the development server.
+```shell script
 $ npm run serve
 ```
+
 This will start the server on port 8080. Navigate to http://localhost:8080.
