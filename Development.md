@@ -17,38 +17,18 @@ the IDE would be able to recognize the former as a JavaScript project and the la
 # Environment Setup
 
 ## 1. Data Setup
-1. Install and Initialize Git LFS. Git Large File Storage (LFS) is used to store data files larger than GitHub's 100 MB file limit.
-
-    Try initializing Git LFS.
-        
-    ```shell script
-    git lfs install
-    ```
-    
-    If you encounter this error.
-    ```
-    fatal: 'lfs' appears to be a git command, but we were not
-    able to execute it. Maybe git-lfs is broken?
-    ```
-
-    You should install Git LFS.
-    ```
-    sudo apt-get install git-lfs
-    ```
-
-    Try initializing Git LFS again.
-    ```shell script
-    git lfs install
-    ```
-
-2. Clone the private [trails-viz-data](https://github.com/OutdoorRD/trails-viz-data) repository.
+1. Clone the private [trails-viz-data](https://github.com/OutdoorRD/trails-viz-data) repository.
     ```shell script
     git clone https://github.com/OutdoorRD/trails-viz-data.git
     cd trails-viz-data
     ```
-3. If applicable, check out the specific `trails-viz-data` branch needed for the specific `trails-viz` branch being tested.
+2. If applicable, check out the specific `trails-viz-data` branch needed for the specific `trails-viz` branch being tested.
     ```shell script
     git checkout <branch-name>
+    ```
+3. Run make target that downloads large data files
+    ```shell script
+    make download_large_files
     ```
 
 ## 2. Dashboard Backend Setup
