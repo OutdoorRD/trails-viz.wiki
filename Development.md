@@ -26,10 +26,6 @@ the IDE would be able to recognize the former as a JavaScript project and the la
     ```shell script
     git checkout <branch-name>
     ```
-3. Run make target that downloads large data files
-    ```shell script
-    make download_large_files
-    ```
 
 ## 2. Dashboard Backend Setup
 
