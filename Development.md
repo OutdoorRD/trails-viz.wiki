@@ -120,3 +120,5 @@ the IDE would be able to recognize the former as a JavaScript project and the la
     npm run serve
     ```
 This will start the server on port 8080. Navigate to http://localhost:8080. Follow the link to the dashboard.
+
+Note: Every time backend server is restarted, the dashboard will take a few minutes to load project. Once the project is loaded, all other dashboard operations should run in a reasonable amount of time.
