@@ -91,14 +91,25 @@ the IDE would be able to recognize the former as a JavaScript project and the la
 
 ## 3. Dashboard Frontend Setup
 
-1. Node.js Setup
+1. NVM (Node Version Manager) Setup
 
-    a) Check if `Node.js` is installed.
+    a) Install NVM
 
     ```shell script
-    node -v
+    curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
     ```
-    b) If `Node.js` is not installed, install [Node.js](https://nodejs.org/en).
+    b) Reload Terminal
+    ```shell script
+    source ~/.bashrc
+    ```
+    c) Install Node.js 12
+    ```shell script
+    nvm install 12
+    ```
+    d) Use Node.js 12
+    ```shell script
+    nvm use 12
+    ```
 
 2. Navigate into the `trails-viz-app` directory.
     ```shell script
