@@ -31,7 +31,7 @@ the IDE would be able to recognize the former as a JavaScript project and the la
 
 1. If this is your first time setting, create and setup the `trails-viz-api` Conda environment.
         
-    a) Create a Conda environment with Python 3.7.
+    a) Create a Conda environment with Python 3.7. (Note that newer macs may need to follow this [hint](https://github.com/OutdoorRD/recsetgo-docs/wiki/Conda-Environments#note-on-creating-environments-on-a-mac-with-apple-siliconm1m2-chips) and prepend the argument below with `CONDA_SUBDIR=osx-64`)
     ```shell script
     conda create --name trails-viz-api python=3.7.16 -y
     ```
