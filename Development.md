@@ -42,8 +42,8 @@ the IDE would be able to recognize the former as a JavaScript project and the la
     ```
 
     c) Configure the required environment variables.
-    * `DATA_FILES_ROOT` should be set to the local path where you cloned [trails-viz-data](https://github.com/OutdoorRD/trails-viz-data).
-    * `GOOGLE_APPLICATION_CREDENTIALS` should be set to the `file path` of `gcp_bucket_credentials.json`. This is required to access the GCP bucket that stores user login information.
+    * `DATA_FILES_ROOT` should be set to the full local path where you cloned [trails-viz-data](https://github.com/OutdoorRD/trails-viz-data). Include the quotes.
+    * `GOOGLE_APPLICATION_CREDENTIALS` should be set to the full `file path` of `gcp_bucket_credentials.json`. This is required to access the GCP bucket that stores user login information.
     ```shell script
     conda env config vars set FLASK_APP="trailsvizapi"
     conda env config vars set FLASK_ENV="development"
