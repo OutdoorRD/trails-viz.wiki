@@ -1,24 +1,22 @@
-CI/CD is setup for trails viz using [Travis CI](https://travis-ci.com/OutdoorRD/trails-viz).
+## About
+There are two CI/CD workflows setup for trails-viz using [GitHub Actions](https://github.com/OutdoorRD/trails-viz/actions):
+1. The [API CI/CD](https://github.com/OutdoorRD/trails-viz/actions/workflows/api_CICD.yml) workflow is defined [here](https://github.com/OutdoorRD/trails-viz/blob/master/.github/workflows/api_CICD.yml). This workflow is triggered during a PR that includes changes inside the `trails-viz-api` or `web-server-conf` folder.
+
+2. The [APP CI/CD](https://github.com/OutdoorRD/trails-viz/actions/workflows/app_CICD.yml) workflow is defined [here](https://github.com/OutdoorRD/trails-viz/blob/master/.github/workflows/app_CICD.yml). This workflow is triggered during a PR that includes changes inside the `trails-viz-app` folder.
 
 ## Pull Request Build
-Every new PR or a new commit in existing PR triggers a build and check for errors. PR build skips the deploy phase.
+Every new PR or a new commit in existing PR triggers either one or both workflows. The workflow will run the build process and check for linting errors but skip the deployment phase.
 
 ## Master Build
-When an PR is merged to master, a build is triggered which performs the steps in following order:
-1. re-verifies for errors
-2. packages the apps
-3. increases app version
+When a PR is merged to master, a build and deployment is triggered which performs the steps in following order:
+1. checks for linting errors
+2. packages the app
+3. updates app version
 4. pushes to GitHub
-5. creates a new docker image
-6. pushes to docker hub.
+5. deploy app to DigitalOcean droplet
 
 ## Auto Versioning
-The build has auto versioning enabled. For every successful master build, the version of app is incremented and and pushed to GitHub. A tag with the new release number is also created on GitHub. Docker images are built with three tags
-* git commit id
-* the new version
-* latest
-
-We always run the app with `latest` tag, the first two are for versioning and reverting back if we have errors.
+The build has auto versioning enabled. For every successful master build, the version of app is incremented and and pushed to GitHub. A tag with the new release number is also created on GitHub.
 
 We use semantic versioning i.e. the version number is in the format `major.minor.patch`. For example if the version number is `2.1.3` then `2`, `1` and `3` are `major`, `minor` and `patch` version respectively. We have to manually decide the level we want to upgrade the version to. Ideally, a simple bug fix should be a patch and implementation of completely new features should be major.
 
@@ -32,12 +30,7 @@ While updating the version, the build will check for one of the three phrases in
 *The phrase matching is case sensitive.*  
 *If none of the phrases are found, the default level would be patch*
 
-Refer to the [`.travis.yml`](https://github.com/OutdoorRD/trails-viz/blob/master/.travis.yml) file and the build script, [`build.sh`](https://github.com/OutdoorRD/trails-viz/blob/master/build.sh)
-
-We also need to [4 configuration parameters in travis](https://travis-ci.com/OutdoorRD/trails-viz/settings) to access GitHub and Docker hub.
-* `GITHUB_USER_NAME`
-* `GITHUB_ACCESS_TOKEN`
-* `TRAVIS_DOCKER_USERNAME`
-* `TRAVIS_DOCKER_PASSWORD`
-
-The usernames should be visible and the passwords should be locked.
+We also need to [3 configuration parameters in GitHub repository secrets](https://github.com/OutdoorRD/trails-viz/settings/secrets/actions) to remotely access DigitalOcean droplet.
+* `DROPLET_HOSTNAME`
+* `SSH_KEY`
+* `SSH_USERNAME`
