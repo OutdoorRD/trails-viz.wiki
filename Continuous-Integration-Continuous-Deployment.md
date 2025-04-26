@@ -1,16 +1,27 @@
-## About
+## Intro
 There are two CI/CD workflows setup for trails-viz using [GitHub Actions](https://github.com/OutdoorRD/trails-viz/actions):
 1. The [API CI/CD](https://github.com/OutdoorRD/trails-viz/actions/workflows/api_CICD.yml) workflow is defined [here](https://github.com/OutdoorRD/trails-viz/blob/master/.github/workflows/api_CICD.yml). This workflow is triggered during a PR that includes changes inside the `trails-viz-api` or `web-server-conf` folder.
 
 2. The [APP CI/CD](https://github.com/OutdoorRD/trails-viz/actions/workflows/app_CICD.yml) workflow is defined [here](https://github.com/OutdoorRD/trails-viz/blob/master/.github/workflows/app_CICD.yml). This workflow is triggered during a PR that includes changes inside the `trails-viz-app` folder.
 
 ## Pull Request Build
-Every new PR or a new commit in existing PR triggers either one or both workflows. The workflow will run the build process and check for linting errors but skip the deployment phase.
+Every new PR or a new commit in existing PR triggers either one or both workflows depending on the files changed. The workflow(s) will run the following `build` processes in-order:
 
-## Master Build
-When a PR is merged to master, a build and deployment is triggered which performs the steps in following order:
+**Build:**
+
 1. checks for linting errors
 2. packages the app
+
+## Master Build
+When a PR is merged to master, the workflow(s) will run the following `build` and `deployment` processes in-order:
+
+**Build:**
+
+1. checks for linting errors
+2. packages the app
+
+**Deploy:**
+
 3. updates app version
 4. pushes to GitHub
 5. deploy app to DigitalOcean droplet
@@ -30,7 +41,7 @@ While updating the version, the build will check for one of the three phrases in
 *The phrase matching is case sensitive.*  
 *If none of the phrases are found, the default level would be patch*
 
-We also need to [3 configuration parameters in GitHub repository secrets](https://github.com/OutdoorRD/trails-viz/settings/secrets/actions) to remotely access DigitalOcean droplet.
+We also need to store [3 secrets in the `trails-viz` GitHub repository](https://github.com/OutdoorRD/trails-viz/settings/secrets/actions) to remotely access DigitalOcean droplet. These secrets only need to be added/updated once, when we create a new DigitalOcean droplet to serve our web app.
 * `DROPLET_HOSTNAME`
 * `SSH_KEY`
 * `SSH_USERNAME`
