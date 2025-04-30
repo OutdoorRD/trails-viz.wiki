@@ -12,7 +12,7 @@ Update the style in the `colors.css` file, which lives in the `trails-viz-app/sr
 #### Change Available Data Sources
 Update the DATA_SOURCES dictionary in the [`constants.js`](https://github.com/OutdoorRD/trails-viz/blob/multi-level-home-locations/trails-viz-app/src/store/constants.js) file.
 
-### Change Axis Label and Tick Size
+#### Change Axis Label and Tick Size
 Update the style in `c3-charts.css` file, which lives in the `trails-viz-app/src/assets/styles/` folder.
 
 #### Change Mapbox Access Token
