@@ -3,11 +3,17 @@ Some of the things in the app are configuration based and can be changed very ea
 #### Colors in Bar Chart and Time Series
 Update the constant `COLORS` in the [`constants.js`](https://github.com/OutdoorRD/trails-viz/blob/multi-level-home-locations/trails-viz-app/src/store/constants.js) file. 
 
-### Colors of Bar Chart in Party Characteristics
+#### Colors of Bar Chart in Party Characteristics
 Update the constant `YEAR_COLORS` in the [`constants.js`](https://github.com/OutdoorRD/trails-viz/blob/multi-level-home-locations/trails-viz-app/src/store/constants.js) file.
 
-### Change Available Data Sources
+#### Dashboard Theme Colors
+Update the style in the `colors.css` file, which lives in the `trails-viz-app/src/assets/styles/` folder.
+
+#### Change Available Data Sources
 Update the DATA_SOURCES dictionary in the [`constants.js`](https://github.com/OutdoorRD/trails-viz/blob/multi-level-home-locations/trails-viz-app/src/store/constants.js) file.
+
+### Change Axis Label and Tick Size
+Update the style in `c3-charts.css` file, which lives in the `trails-viz-app/src/assets/styles/` folder.
 
 #### Change Mapbox Access Token
 Update `MAPBOX_CONSTS` in the [`constatns.js`](https://github.com/OutdoorRD/trails-viz/blob/multi-level-home-locations/trails-viz-app/src/store/constants.js) file. 
