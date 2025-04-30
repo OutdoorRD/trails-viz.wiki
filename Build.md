@@ -17,10 +17,3 @@ $ cd ..
 ```
 
 This will create a `trailsvizapi-x.x.x-py3-none-any.whl` file in `trails-viz-api/dist` folder.
-
-## Docker Build
-
-Now build the docker image from project root - `trails-viz`
-```shell script
-$ docker build -t trails-viz:latest .
-```
