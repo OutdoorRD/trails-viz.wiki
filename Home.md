@@ -8,7 +8,6 @@ This wiki is a reference documentation for developing, maintaining and deploying
     * [APP Build](https://github.com/OutdoorRD/trails-viz/wiki/Build#app-build-front-end)
     * [API Build](https://github.com/OutdoorRD/trails-viz/wiki/Build#api-build-back-end)
 1. [Continuous Integration and Continuous Deployment](https://github.com/OutdoorRD/trails-viz/wiki/Continuous-Integration-Continuous-Deployment)
-    * [Auto Versioning](https://github.com/OutdoorRD/trails-viz/wiki/Continuous-Integration-Continuous-Deployment#auto-versioning)
 1. [Adding New Project](https://github.com/OutdoorRD/trails-viz/wiki/Adding-New-Project)
 1. [Docker Image Info](https://github.com/OutdoorRD/trails-viz/wiki/Docker-Image-Info)
 1. [Deployment on GCP](https://github.com/OutdoorRD/trails-viz/wiki/GCP-Deployment)
