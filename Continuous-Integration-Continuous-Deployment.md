@@ -5,7 +5,7 @@ There are two CI/CD workflows setup for trails-viz using [GitHub Actions](https:
 2. The [APP CI/CD](https://github.com/OutdoorRD/trails-viz/actions/workflows/app_CICD.yml) workflow is defined [here](https://github.com/OutdoorRD/trails-viz/blob/master/.github/workflows/app_CICD.yml). This workflow is triggered during a PR that includes changes inside the `trails-viz-app` folder.
 
 ## Pre-PR Checklist
-Before opening a pull request, run through these steps to catch lint errors and obvious bugs:
+Before opening a pull request, run through these steps to catch linting errors and bugs:
 1. Ensure the dashboard runs as expected locally
 2. Open developer tools and look through console logs/network traffic to verify there are no unexpected console errors or 403 responses. A 403 status code will trigger an "Unauthorized" popup during deployment, but may not come up during local testing.
 3. API Linting
@@ -27,20 +27,6 @@ Every new PR or a new commit in existing PR triggers either one or both workflow
 1. checks for linting errors
 2. packages the app
 
-## Master Build
-When a PR is merged to master, the workflow(s) will run the following `build` and `deployment` processes in-order:
-
-**Build:**
-
-1. checks for linting errors
-2. packages the app
-
-**Deploy:**
-
-3. updates app version
-4. pushes to GitHub
-5. deploy app to DigitalOcean droplet
-
 ## Auto Versioning
 The build has auto versioning enabled. For every successful master build, the version of app is incremented and and pushed to GitHub. A tag with the new release number is also created on GitHub.
 
@@ -56,7 +42,21 @@ While updating the version, the build will check for one of the three phrases in
 *The phrase matching is case sensitive.*  
 *If none of the phrases are found, the default level would be patch*
 
-We also need to store [3 secrets in the `trails-viz` GitHub repository](https://github.com/OutdoorRD/trails-viz/settings/secrets/actions) to remotely access DigitalOcean droplet. These secrets only need to be added/updated once, when we create a new DigitalOcean droplet to serve our web app.
-* `DROPLET_HOSTNAME`
-* `SSH_KEY`
-* `SSH_USERNAME`
+## Master Build
+When a PR is merged to master, the workflow(s) will run the following `build` and `deployment` processes in-order:
+
+**Build:**
+
+1. checks for linting errors
+2. packages the app
+
+**Deploy:**
+
+3. updates app version
+4. pushes to GitHub
+5. deploy app to DigitalOcean droplet
+
+## Post-PR Checklist
+Once the [CI/CD workflow](https://github.com/OutdoorRD/trails-viz/actions) status shows success, the PR has successfully merged into the master branch and is served on the droplet. Go through the following steps to test the dashboard:
+1. Test by browsing https://trailtrends.outdoorrd.org/. Note the first time you view a project on the webpage, the app loads all data into memory on the VM, which takes a minute or so. After that, everything should be snappy.
+2. Be sure to test both normal and power users.
