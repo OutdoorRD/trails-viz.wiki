@@ -4,6 +4,21 @@ There are two CI/CD workflows setup for trails-viz using [GitHub Actions](https:
 
 2. The [APP CI/CD](https://github.com/OutdoorRD/trails-viz/actions/workflows/app_CICD.yml) workflow is defined [here](https://github.com/OutdoorRD/trails-viz/blob/master/.github/workflows/app_CICD.yml). This workflow is triggered during a PR that includes changes inside the `trails-viz-app` folder.
 
+## Pre-PR Checklist
+Before opening a pull request, run through these steps to catch lint errors and obvious bugs:
+1. Ensure the dashboard runs as expected locally
+2. Open developer tools and look through console logs/network traffic to verify there are no unexpected console errors or 403 responses. A 403 status code will trigger an "Unauthorized" popup during deployment, but may not come up during local testing.
+3. API Linting
+```
+cd trails-viz-api
+flake8 . --count --max-line-length=119 --exclude trailsvizapi/__init__.py --show-source --statistics
+```
+4. APP Linting
+```
+cd trails-viz-app
+npm run lint
+```
+
 ## Pull Request Build
 Every new PR or a new commit in existing PR triggers either one or both workflows depending on the files changed. The workflow(s) will run the following `build` processes in-order:
 
