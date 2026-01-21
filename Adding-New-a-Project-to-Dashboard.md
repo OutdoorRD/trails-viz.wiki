@@ -26,7 +26,7 @@ The current structure of the `trails-viz-data` is:
 
 *Files with names other than what is listed above is currently not read by the program*
 
-### Adding New Data
+### 1 Adding New Data
 
 If the structure of data from new projects is same as existing projects, adding them should be like breeze. Here's some things that should be ensured while adding data:
 
@@ -52,8 +52,8 @@ The following files must contain these columns for the program to work:
 * **both viz_model_xxxir.csv files:** Must have `['resp.ss', 'resplg', 'resp.ll']`.   
 * `siteid` must be unique across all projects and can't be `null` in any of the files. `null` `siteid` would cause an error in the program.
 
-### Updating Code
-The API code maintains a list of all project names with it's code to display on the front end. To add a new project, simply add the key value pair to the dictionary. The value entered here must match the `Prjct_code` used in the `allsites.geojson` file. The dictionary is in the `app_config.py` file in the `config` package. The current state of the dictionary is:
+### 2 Updating Code
+The API code maintains a list of all project names with its code to display on the front end. To add a new project, simply add the key value pair to the dictionary. The value entered here must match the `Prjct_code` used in the `allsites.geojson` file. The dictionary is in the `app_config.py` file in the `config` package. The current state of the dictionary is:
 ```python
 PROJECT_NAMES = {
     'Western Washington': 'MBS_PIL',
