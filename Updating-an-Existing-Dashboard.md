@@ -15,7 +15,7 @@ Now update the project specific `README` files in `trails-viz-data/readme/` dire
 ### 3. Test `trails-viz` locally 
 Time to test locally before your final step. Follow these [instructions here](https://github.com/OutdoorRD/trails-viz/wiki/Development) to deploy and test locally. 
 
-### 4. File a PR! 
-Finally you're ready to file a PR! **This must be reviewed by someone else on the team!** Once this PR is merged into the `main` branch `trails-viz` dashboard will update, thanks to the CICD workflows, [linked here](https://github.com/OutdoorRD/trails-viz/wiki/Continuous-Integration-Continuous-Deployment). In your PR request that the review test the dashboard locally and specify the main changes made. 
+### 4. File a PR! **This must be reviewed by someone else on the team!**
+Finally you're ready to file a PR! **This must be reviewed by someone else on the team!** Once this PR is merged into the `main` branch `trails-viz` dashboard will update, thanks to the CICD workflows, [linked here](https://github.com/OutdoorRD/trails-viz/wiki/Continuous-Integration-Continuous-Deployment). In your PR request that the reviewer test the dashboard locally and specify the main changes made. 
 
 
