@@ -87,7 +87,7 @@ DATA_COLUMNS = {
 }
 ```
 
-You must also tell the dashboard which Visitor Characteristics sources to display. To do so, add the key value pair at the bottom of `trail-viz/trails-viz-app/src/store/constants.js`. Note that in this case the value you enter on the left side should be the longer form name for the project, not the Prjct_code. The current state of this dictionary is:
+**You must also tell the dashboard which Visitor Characteristics sources to display**. To do so, add the key value pair at the bottom of `trail-viz/trails-viz-app/src/store/constants.js`. Note that in this case the value you enter on the left side should be the longer form name for the project, not the Prjct_code. The current state of this dictionary is:
 
 ```python
 // ensure values maintain space seperated format: ['{source} {year range}']
@@ -109,3 +109,5 @@ export const DATA_SOURCES = {
   'Mount Baker-Snoqualmie': [] //should not show Visitor Characteristics
 }
 ```
+
+**Other easily changeable options** can be [found here](https://github.com/OutdoorRD/trails-viz/wiki/Configurable-Changes)
