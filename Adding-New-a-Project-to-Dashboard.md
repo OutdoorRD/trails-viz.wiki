@@ -87,3 +87,25 @@ DATA_COLUMNS = {
 }
 ```
 
+You must also tell the dashboard which Visitor Characteristics sources to display. To do so, add the key value pair at the bottom of `trail-viz/trails-viz-app/src/store/constants.js`. Note that in this case the value you enter on the left side should be the longer form name for the project, not the Prjct_code. The current state of this dictionary is:
+
+```python
+// ensure values maintain space seperated format: ['{source} {year range}']
+export const DATA_SOURCES = {
+  'West Cascades': ['Chatbot (2018 - 2024)', 'Flickr (2005 - 2019)'],
+  'Middle Fork': ['Chatbot (2018 - 2024)', 'Flickr (2005 - 2019)'],
+  // 'Okanogan-Wenatchee Wilderness (Archived)': [],
+  // 'Okanogan-Wenatchee General Forest (Archived)': [],
+  'Northern New Mexico': ['Flickr (2005 - 2019)'],
+  'King County Parks': ['Chatbot (2023 - 2024)', 'Reveal (2021 - 2024)'],
+  'US National Forests': [], //should not show Visitor Characteristics
+  'Mount Baker-Snoqualmie Wilderness': ['Chatbot (2018 - 2024)'], // no Flickr data
+  'Mountain Loop': ['Chatbot (2018 - 2024)', 'Flickr (2005 - 2019)'],
+  'South Mountain Loop': ['Chatbot (2018 - 2024)', 'Flickr (2005 - 2019)'],
+  // 'Mount Baker-Snoqualmie General Forest': [],
+  'East Cascades': ['Chatbot (2020 - 2024)'], // no Flickr data
+  'Coronado': ['Chatbot (2022 - 2024)'],
+  'Bridger-Teton': [], //should not show Visitor Characteristics
+  'Mount Baker-Snoqualmie': [] //should not show Visitor Characteristics
+}
+```
