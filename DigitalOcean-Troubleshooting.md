@@ -8,10 +8,11 @@ To perform any of the processes on this page, you must already be a member of Ou
 The Droplet Console is a native-like terminal access to the Droplet from your browser. Steps to access Droplet Console:
 1. Under the PROJECTS tab, click on trails-viz
 2. Under DROPLETS, click on ord-droplet
-3. Click on the Access tab
-4. Inside the Droplet Console box, under "Log in as...", input nginx
-5. Click on Launch Droplet Console
-6. A DigitalOcean Droplet Web Console should pop up, giving you remote access to the droplet!
+3. Click on the Actions tab
+4. Click on "Connect". Select "Web Console".
+5. Under username, input "nginx".
+6. Click on Launch Droplet Console
+7. A DigitalOcean Droplet Web Console should pop up, giving you remote access to the droplet!
 
 ## Monitoring Droplet Performance
 1. Under the PROJECTS tab, click on trails-viz
