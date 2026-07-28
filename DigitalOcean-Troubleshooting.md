@@ -30,6 +30,8 @@ Follow the steps below to perform a manual restart:
 2. In the DigitalOcean Droplet Web Console, run `cd trails-viz/web-server-conf/`
 3. Run `sudo ./start.sh`
 
+After restarting the server, go to [trailtrends.outdoorrd.org](https://trailtrends.outdoorrd.org/) and load one of the project pages (e.g., https://trailtrends.outdoorrd.org/dashboard/WestCascades) to force the dashboard to re-cache the data. This may take a few minutes the first time.
+
 ## Common Troubleshooting + Tips
 1. Certbot Auto-Renewal: the Certbot auto-renews the dashboard's certificate every two months. A manual server restart may be required after each auto-renewal. To future devs, to eliminate this manual intervention, the post-renewal script at `/etc/letsencrypt/renewal-hooks/post/start-services.sh` may need to be updated.
 
