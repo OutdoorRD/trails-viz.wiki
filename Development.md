@@ -19,7 +19,7 @@ the IDE would be able to recognize the former as a JavaScript project and the la
 ## 1. Data Setup
 1. Clone the private [trails-viz-data](https://github.com/OutdoorRD/trails-viz-data) repository.
     ```shell script
-    git clone https://github.com/OutdoorRD/trails-viz-data.git
+    git clone git@github.com/OutdoorRD/trails-viz-data.git
     cd trails-viz-data
     ```
 2. If applicable, check out the specific `trails-viz-data` branch needed for the specific `trails-viz` branch being tested.
