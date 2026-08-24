@@ -54,7 +54,7 @@ the IDE would be able to recognize the former as a JavaScript project and the la
     ```shell script
     conda deactivate
     ```
-2. Clone the [trails-viz](https://github.com/OutdoorRD/trails-viz) repository.
+2. Clone the [trails-viz](git@github.com/OutdoorRD/trails-viz) repository.
     ```shell script
     git clone https://github.com/OutdoorRD/trails-viz.git
     cd trails-viz
