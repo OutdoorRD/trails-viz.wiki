@@ -26,7 +26,7 @@ A manual server restart may be required if the dashboard is down. A few common i
 2. The server may need to be manually started when the DigitalOcean droplet is resized.
 
 Follow the steps below to perform a manual restart:
-1. Access the Droplet Console
+1. Access the Droplet Console by following steps [above](https://github.com/OutdoorRD/trails-viz/wiki/DigitalOcean-Troubleshooting#accessing-the-droplet-console).
 2. In the DigitalOcean Droplet Web Console, run `cd trails-viz/web-server-conf/`
 3. Run `sudo ./start.sh`
 
